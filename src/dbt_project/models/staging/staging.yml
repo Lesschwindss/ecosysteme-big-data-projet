@@ -1,0 +1,28 @@
+models:
+  - name: stg_emetteurs_5g
+    description: Vue nettoyée et dédoublonnée des émetteurs 5G valides (Paris 75 & Essonne 91).
+    columns:
+      - name: emetteur_id
+        tests:
+          - unique
+          - not_null
+      - name: operateur
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['ORANGE', 'FREE MOBILE', 'BOUYGUES TELECOM', 'SFR']
+      - name: departement
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['075', '091']
+      - name: bande_frequence
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['5G NR 700', '5G NR 2100', '5G NR 3500']
+      - name: statut
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Techniquement opérationnel', 'Projet approuvé']
