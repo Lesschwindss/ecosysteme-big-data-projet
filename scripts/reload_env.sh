@@ -1,6 +1,3 @@
-#!/usr/bin/env bash
-# Usage : source scripts/reload_env.sh
-
 export AWS_PROFILE="default"
 export KUBERNETES_NAMESPACE="${KUBERNETES_NAMESPACE:-$(cat /var/run/secrets/kubernetes.io/serviceaccount/namespace 2>/dev/null || echo 'user-l-schwindenhammer-ece')}"
 export LAB_BUCKET_NAME="$KUBERNETES_NAMESPACE"
